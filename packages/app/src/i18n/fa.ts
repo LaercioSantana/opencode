@@ -557,6 +557,7 @@ export const dict = {
   "context.stats.limit": "محدودیت زمینه",
   "context.stats.totalTokens": "کل توکن ها",
   "context.stats.totalTokensUsed": "کل توکن های استفاده شده",
+  "context.stats.compactionTimes": "تعداد فشرده‌سازی‌ها",
   "context.stats.usage": "استفاده",
   "context.stats.inputTokens": "توکن های ورودی",
   "context.stats.outputTokens": "توکن های خروجی",

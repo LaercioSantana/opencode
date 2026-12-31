@@ -501,6 +501,7 @@ export const dict = {
   "context.stats.limit": "Context Limit",
   "context.stats.totalTokens": "Total Tokens",
   "context.stats.totalTokensUsed": "Total Tokens Used",
+  "context.stats.compactionTimes": "Compaction Times",
   "context.stats.usage": "Usage",
   "context.stats.inputTokens": "Input Tokens",
   "context.stats.outputTokens": "Output Tokens",

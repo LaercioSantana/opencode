@@ -560,6 +560,7 @@ export const dict = {
   "context.stats.limit": "Контекст ограничување",
   "context.stats.totalTokens": "Вкупно токени",
   "context.stats.totalTokensUsed": "Вкупно користени токени",
+  "context.stats.compactionTimes": "Број на компакции",
   "context.stats.usage": "Употреба",
   "context.stats.inputTokens": "Влезни токени",
   "context.stats.outputTokens": "Излезни токени",

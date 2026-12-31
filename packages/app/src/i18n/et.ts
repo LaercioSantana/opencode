@@ -554,6 +554,7 @@ export const dict = {
   "context.stats.limit": "Konteksti piirang",
   "context.stats.totalTokens": "Märke kokku",
   "context.stats.totalTokensUsed": "Kasutatud märke kokku",
+  "context.stats.compactionTimes": "Kompaktimise kordade arv",
   "context.stats.usage": "Kasutamine",
   "context.stats.inputTokens": "Sisestusmärgid",
   "context.stats.outputTokens": "Väljundmärgid",

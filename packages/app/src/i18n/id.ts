@@ -601,6 +601,7 @@ export const dict = {
   "context.stats.limit": "Batas Konteks",
   "context.stats.totalTokens": "Total Token",
   "context.stats.totalTokensUsed": "Total Token Terpakai",
+  "context.stats.compactionTimes": "Jumlah Kompaksi",
   "context.stats.usage": "Penggunaan",
   "context.stats.inputTokens": "Token Masukan",
   "context.stats.outputTokens": "Token Keluaran",

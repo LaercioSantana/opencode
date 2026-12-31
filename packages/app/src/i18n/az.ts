@@ -564,6 +564,7 @@ export const dict = {
   "context.stats.limit": "Kontekst limiti",
   "context.stats.totalTokens": "Ümumi tokenlər",
   "context.stats.totalTokensUsed": "Ümumi istifadə olunmuş tokenlər",
+  "context.stats.compactionTimes": "Sıxlaşdırma sayları",
   "context.stats.usage": "İstifadə",
   "context.stats.inputTokens": "Giriş tokenləri",
   "context.stats.outputTokens": "Çıxış tokenləri",

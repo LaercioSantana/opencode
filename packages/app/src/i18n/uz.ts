@@ -560,6 +560,7 @@ export const dict = {
   "context.stats.limit": "Kontekst chegarasi",
   "context.stats.totalTokens": "Jami tokenlar",
   "context.stats.totalTokensUsed": "Jami ishlatilgan tokenlar",
+  "context.stats.compactionTimes": "Siqishlar soni",
   "context.stats.usage": "Foydalanish",
   "context.stats.inputTokens": "Kirish tokenlari",
   "context.stats.outputTokens": "Chiqish tokenlari",

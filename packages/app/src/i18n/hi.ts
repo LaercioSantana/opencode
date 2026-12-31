@@ -566,6 +566,7 @@ export const dict = {
   "context.stats.limit": "कॉन्टेक्स्ट सीमा",
   "context.stats.totalTokens": "कुल टोकन",
   "context.stats.totalTokensUsed": "कुल उपयोग किए गए टोकन",
+  "context.stats.compactionTimes": "कंपैक्शन की संख्या",
   "context.stats.usage": "उपयोग",
   "context.stats.inputTokens": "इनपुट टोकन",
   "context.stats.outputTokens": "आउटपुट टोकन",

@@ -586,6 +586,7 @@ export const dict = {
   "context.stats.limit": "ขีดจำกัดบริบท",
   "context.stats.totalTokens": "โทเค็นทั้งหมด",
   "context.stats.totalTokensUsed": "โทเค็นที่ใช้ทั้งหมด",
+  "context.stats.compactionTimes": "จำนวนครั้งที่บีบอัด",
   "context.stats.usage": "การใช้งาน",
   "context.stats.inputTokens": "โทเค็นนำเข้า",
   "context.stats.outputTokens": "โทเค็นส่งออก",

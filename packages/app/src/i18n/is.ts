@@ -561,6 +561,7 @@ export const dict = {
   "context.stats.limit": "Samhengismörk",
   "context.stats.totalTokens": "Samtals tákn",
   "context.stats.totalTokensUsed": "Samtals notað tákn",
+  "context.stats.compactionTimes": "Fjöldi þjöppana",
   "context.stats.usage": "Notkun",
   "context.stats.inputTokens": "Inntaksmerki",
   "context.stats.outputTokens": "Úttakstókar",

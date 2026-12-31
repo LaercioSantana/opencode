@@ -563,6 +563,7 @@ export const dict = {
   "context.stats.limit": "Ograničenje konteksta",
   "context.stats.totalTokens": "Ukupno žetona",
   "context.stats.totalTokensUsed": "Ukupno korištenih žetona",
+  "context.stats.compactionTimes": "Broj kompakcija",
   "context.stats.usage": "Korištenje",
   "context.stats.inputTokens": "Ulazni tokeni",
   "context.stats.outputTokens": "Izlazni žetoni",

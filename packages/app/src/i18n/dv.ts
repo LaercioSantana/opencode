@@ -565,6 +565,7 @@ export const dict = {
   "context.stats.limit": "ކޮންޓެކްސްޓް ލިމިޓް",
   "context.stats.totalTokens": "ޖުމްލަ ޓޯކަންސް",
   "context.stats.totalTokensUsed": "ޖުމްލަ ބޭނުންކުރած ޓޯކަންސް",
+  "context.stats.compactionTimes": "ކޮމްޕެކްޓްކުރުމުގެ ጊዜዎች",
   "context.stats.usage": "ބޭނުންކުރުން",
   "context.stats.inputTokens": "އިންޕުޓް ޓޯކަންސް",
   "context.stats.outputTokens": "އައުޓްޕުޓް ޓޯކަންސް",

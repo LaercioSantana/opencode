@@ -561,6 +561,7 @@ export const dict = {
   "context.stats.limit": "Όριο περιβάλλοντος",
   "context.stats.totalTokens": "Σύνολο διακριτικών",
   "context.stats.totalTokensUsed": "Σύνολο χρησιμοποιημένων διακριτικών",
+  "context.stats.compactionTimes": "Χρόνοι συμπίεσης",
   "context.stats.usage": "Χρήση",
   "context.stats.inputTokens": "Εισαγωγή διακριτικών",
   "context.stats.outputTokens": "Διακριτικά εξόδου",

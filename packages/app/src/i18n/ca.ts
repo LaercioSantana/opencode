@@ -561,6 +561,7 @@ export const dict = {
   "context.stats.limit": "Límit de context",
   "context.stats.totalTokens": "Total de fitxes",
   "context.stats.totalTokensUsed": "Total de fitxes utilitzades",
+  "context.stats.compactionTimes": "Vegades de compactació",
   "context.stats.usage": "Ús",
   "context.stats.inputTokens": "Fitxes d'entrada",
   "context.stats.outputTokens": "Fitxes de sortida",
