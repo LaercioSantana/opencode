@@ -593,6 +593,7 @@ export const dict = {
   "context.stats.model": "Model",
   "context.stats.limit": "Bağlam Sınırı",
   "context.stats.totalTokens": "Toplam Token",
+  "context.stats.totalTokensUsed": "Toplam Kullanılan Token",
   "context.stats.usage": "Kullanım",
   "context.stats.inputTokens": "Girdi Tokenleri",
   "context.stats.outputTokens": "Çıktı Tokenleri",

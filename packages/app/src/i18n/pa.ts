@@ -566,6 +566,7 @@ export const dict = {
   "context.stats.model": "ماڈل",
   "context.stats.limit": "سیاق و سباق دی حد",
   "context.stats.totalTokens": "کل ٹوکن",
+  "context.stats.totalTokensUsed": "کل استعمال شدہ ٹوکن",
   "context.stats.usage": "ورتن",
   "context.stats.inputTokens": "ان پٹ ٹوکن",
   "context.stats.outputTokens": "آؤٹ پٹ ٹوکن",

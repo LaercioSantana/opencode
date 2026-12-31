@@ -38,6 +38,29 @@ const lastAssistantWithTokens = (messages: Message[]) => {
   }
 }
 
+// Sums the context size of every compaction era: each completed compaction closes an era
+// whose total is the last assistant token total before it, and the current era contributes
+// its running total. This keeps the session-wide figure growing across compactions, which
+// reset the "Total Tokens" stat to the compacted context.
+export function getSessionTokensUsed(messages: Message[] = []) {
+  let total = 0
+  let era = 0
+  for (const message of messages) {
+    if (message.role !== "assistant") continue
+    if (message.summary) {
+      // Only a completed compaction (finish set, no error) actually replaced the context.
+      if (message.finish && !message.error) {
+        total += era
+        era = 0
+      }
+      continue
+    }
+    const tokens = tokenTotal(message)
+    if (tokens > 0) era = tokens
+  }
+  return total + era
+}
+
 const build = (messages: Message[] = [], providers: Provider[] = []): Context | undefined => {
   const message = lastAssistantWithTokens(messages)
   if (!message) return undefined

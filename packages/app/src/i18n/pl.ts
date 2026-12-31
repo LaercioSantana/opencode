@@ -557,6 +557,7 @@ export const dict = {
   "context.stats.model": "Model",
   "context.stats.limit": "Limit kontekstu",
   "context.stats.totalTokens": "Całkowita liczba tokenów",
+  "context.stats.totalTokensUsed": "Całkowita liczba wykorzystanych tokenów",
   "context.stats.usage": "Użycie",
   "context.stats.inputTokens": "Tokeny wejściowe",
   "context.stats.outputTokens": "Tokeny wyjściowe",

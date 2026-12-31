@@ -553,6 +553,7 @@ export const dict = {
   "context.stats.model": "Mudel",
   "context.stats.limit": "Konteksti piirang",
   "context.stats.totalTokens": "Märke kokku",
+  "context.stats.totalTokensUsed": "Kasutatud märke kokku",
   "context.stats.usage": "Kasutamine",
   "context.stats.inputTokens": "Sisestusmärgid",
   "context.stats.outputTokens": "Väljundmärgid",

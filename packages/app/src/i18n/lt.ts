@@ -562,6 +562,7 @@ export const dict = {
   "context.stats.model": "Modelis",
   "context.stats.limit": "Konteksto riba",
   "context.stats.totalTokens": "Iš viso žetonų",
+  "context.stats.totalTokensUsed": "Iš viso naudotų žetonų",
   "context.stats.usage": "Naudojimas",
   "context.stats.inputTokens": "Įvesties žetonai",
   "context.stats.outputTokens": "Išvesties žetonai",

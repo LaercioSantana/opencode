@@ -553,6 +553,7 @@ export const dict = {
   "context.stats.model": "نموذج",
   "context.stats.limit": "حد السياق",
   "context.stats.totalTokens": "إجمالي الرموز المميزة",
+  "context.stats.totalTokensUsed": "إجمالي الرموز المستخدمة",
   "context.stats.usage": "استخدام",
   "context.stats.inputTokens": "رموز الإدخال المميزة",
   "context.stats.outputTokens": "رموز الإخراج المميزة",

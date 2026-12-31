@@ -559,6 +559,7 @@ export const dict = {
   "context.stats.model": "Модели",
   "context.stats.limit": "Маҳдудияти контекст",
   "context.stats.totalTokens": "Токенҳои умумӣ",
+  "context.stats.totalTokensUsed": "Токенҳои умумии истифодашуда",
   "context.stats.usage": "Истифода",
   "context.stats.inputTokens": "Токенҳои воридотӣ",
   "context.stats.outputTokens": "Токенҳои баромад",
