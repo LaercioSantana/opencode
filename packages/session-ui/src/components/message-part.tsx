@@ -245,6 +245,33 @@ function MessageActionButton(
   )
 }
 
+function MessageTimestamp(props: { value: number; slot: string; class?: string; useV2?: boolean }) {
+  const i18n = useI18n()
+  const short = createMemo(() => new Intl.DateTimeFormat(i18n.locale(), { timeStyle: "short" }).format(props.value))
+  const full = createMemo(() =>
+    new Intl.DateTimeFormat(i18n.locale(), { dateStyle: "medium", timeStyle: "medium" }).format(props.value),
+  )
+
+  return (
+    <Show
+      when={props.useV2}
+      fallback={
+        <Tooltip value={full()} placement="top" gutter={4}>
+          <span data-slot={props.slot} class={props.class}>
+            {short()}
+          </span>
+        </Tooltip>
+      }
+    >
+      <TooltipV2 value={full()} placement="top" gutter={4}>
+        <span data-slot={props.slot} class={props.class}>
+          {short()}
+        </span>
+      </TooltipV2>
+    </Show>
+  )
+}
+
 export type PartComponent = Component<MessagePartProps>
 
 export const PART_MAPPING: Record<string, PartComponent | undefined> = {}
@@ -1218,12 +1245,9 @@ export function UserMessageDisplay(props: {
     const match = data.store.provider?.all?.get(providerID)
     return match?.models?.[modelID]?.name ?? modelID
   })
-  const timefmt = createMemo(() => new Intl.DateTimeFormat(i18n.locale(), { timeStyle: "short" }))
-
-  const stamp = createMemo(() => {
-    const created = props.message.time?.created
-    if (typeof created !== "number") return ""
-    return timefmt().format(created)
+  const created = createMemo(() => {
+    const value = props.message.time?.created
+    return typeof value === "number" ? value : undefined
   })
 
   const metaHead = createMemo(() => {
@@ -1231,8 +1255,6 @@ export function UserMessageDisplay(props: {
     const items = [agent ? agent[0]?.toUpperCase() + agent.slice(1) : "", model()]
     return items.filter((x) => !!x).join("\u00A0\u00B7\u00A0")
   })
-
-  const metaTail = stamp
 
   const openImagePreview = (url: string, alt?: string) => {
     dialog.show(() => <ImagePreview src={url} alt={alt} />)
@@ -1339,24 +1361,27 @@ export function UserMessageDisplay(props: {
       <Show when={props.useV2Actions}>{renderAttachments()}</Show>
       <Show when={text() || (props.useV2Actions && messageComments().length > 0)}>
         <div data-slot="user-message-copy-wrapper">
-          <Show when={metaHead() || metaTail()}>
-            <span data-slot="user-message-meta-wrap">
+          <Show when={metaHead() || created() !== undefined}>
+            <div data-slot="user-message-meta-wrap">
               <Show when={metaHead()}>
                 <span data-slot="user-message-meta" class="text-12-regular text-text-weak cursor-default">
                   {metaHead()}
                 </span>
               </Show>
-              <Show when={metaHead() && metaTail()}>
+              <Show when={metaHead() && created() !== undefined}>
                 <span data-slot="user-message-meta-sep" class="text-12-regular text-text-weak cursor-default">
                   {"\u00A0\u00B7\u00A0"}
                 </span>
               </Show>
-              <Show when={metaTail()}>
-                <span data-slot="user-message-meta-tail" class="text-12-regular text-text-weak cursor-default">
-                  {metaTail()}
-                </span>
+              <Show when={created() !== undefined}>
+                <MessageTimestamp
+                  value={created()!}
+                  slot="user-message-meta-tail"
+                  class="text-12-regular text-text-weak cursor-default"
+                  useV2={props.useV2Actions}
+                />
               </Show>
-            </span>
+            </div>
           </Show>
           <Show when={props.actions?.revert}>
             <MessageActionButton
@@ -1701,6 +1726,12 @@ PART_MAPPING["text"] = function TextPartDisplay(props) {
     return items.filter((x) => !!x).join(" \u00B7 ")
   })
 
+  const timestamp = createMemo(() => {
+    if (props.message.role !== "assistant") return undefined
+    const completed = (props.message as AssistantMessage).time.completed
+    return typeof completed === "number" ? completed : undefined
+  })
+
   const streaming = createMemo(
     () => props.message.role === "assistant" && typeof (props.message as AssistantMessage).time.completed !== "number",
   )
@@ -1744,10 +1775,27 @@ PART_MAPPING["text"] = function TextPartDisplay(props) {
               onClick={handleCopy}
               aria-label={copied() ? i18n.t("ui.message.copied") : i18n.t("ui.message.copyResponse")}
             />
-            <Show when={meta()}>
-              <span data-slot="text-part-meta" class="text-12-regular text-text-weak cursor-default">
-                {meta()}
-              </span>
+            <Show when={meta() || timestamp() !== undefined}>
+              <div data-slot="text-part-meta">
+                <Show when={meta()}>
+                  <span data-slot="text-part-meta-text" class="text-12-regular text-text-weak cursor-default">
+                    {meta()}
+                  </span>
+                </Show>
+                <Show when={meta() && timestamp() !== undefined}>
+                  <span data-slot="text-part-meta-sep" class="text-12-regular text-text-weak cursor-default">
+                    {" \u00B7 "}
+                  </span>
+                </Show>
+                <Show when={timestamp() !== undefined}>
+                  <MessageTimestamp
+                    value={timestamp()!}
+                    slot="text-part-meta-timestamp"
+                    class="text-12-regular text-text-weak cursor-default"
+                    useV2={props.useV2Actions}
+                  />
+                </Show>
+              </div>
             </Show>
           </div>
         </Show>
