@@ -171,9 +171,10 @@ function pickTargets(requested: string[]) {
 }
 
 function targetKey(item: (typeof allTargets)[number]) {
-  return [item.os === "win32" ? "windows" : item.os, item.arch, item.avx2 === false ? "baseline" : undefined, item.abi]
-    .filter(Boolean)
-    .join("-")
+  // changing to win32 flags npm for some reason
+  const os = item.os === "win32" ? "windows" : item.os
+  const baseline = item.avx2 === false ? "baseline" : undefined
+  return [os, item.arch, baseline, item.abi].filter(Boolean).join("-")
 }
 
 await $`rm -rf dist`
@@ -185,16 +186,7 @@ if (!skipInstall) {
   await $`bun install --os="*" --cpu="*" @ff-labs/fff-bun@${pkg.dependencies["@ff-labs/fff-bun"]}`
 }
 for (const item of targets) {
-  const name = [
-    pkg.name,
-    // changing to win32 flags npm for some reason
-    item.os === "win32" ? "windows" : item.os,
-    item.arch,
-    item.avx2 === false ? "baseline" : undefined,
-    item.abi === undefined ? undefined : item.abi,
-  ]
-    .filter(Boolean)
-    .join("-")
+  const name = `${pkg.name}-${targetKey(item)}`
   console.log(`building ${name}`)
   await $`mkdir -p dist/${name}/bin`
 
