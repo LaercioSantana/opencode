@@ -583,6 +583,7 @@ export const dict = {
   "context.stats.limit": "上下文限制",
   "context.stats.totalTokens": "總 token",
   "context.stats.totalTokensUsed": "使用的總 token",
+  "context.stats.compactionTimes": "壓縮次數",
   "context.stats.usage": "使用量",
   "context.stats.inputTokens": "輸入 token",
   "context.stats.outputTokens": "輸出 token",

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { Message } from "@opencode-ai/sdk/v2/client"
-import { getSessionContext, getSessionTokensUsed } from "./session-context-metrics"
+import { getSessionCompactionTimes, getSessionContext, getSessionTokensUsed } from "./session-context-metrics"
 
 const assistant = (
   id: string,
@@ -174,5 +174,54 @@ describe("getSessionTokensUsed", () => {
     expect(getSessionTokensUsed([user("u1")])).toBe(0)
     expect(getSessionTokensUsed([])).toBe(0)
     expect(getSessionTokensUsed(undefined)).toBe(0)
+  })
+})
+
+describe("getSessionCompactionTimes", () => {
+  test("counts each completed compaction", () => {
+    const messages = [
+      user("u1"),
+      assistant("a1", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u2"),
+      compactionSummary("s1", true),
+      user("u3"),
+      assistant("a2", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u4"),
+      compactionSummary("s2", true),
+      user("u5"),
+      assistant("a3", { input: 150, output: 30, reasoning: 10, read: 5, write: 5 }, 0.4),
+    ]
+
+    expect(getSessionCompactionTimes(messages)).toBe(2)
+  })
+
+  test("does not count a failed compaction", () => {
+    const messages = [
+      user("u1"),
+      assistant("a1", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u2"),
+      compactionSummary("s1", false),
+      user("u3"),
+      assistant("a2", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+    ]
+
+    expect(getSessionCompactionTimes(messages)).toBe(0)
+  })
+
+  test("does not count a finished summary that errored", () => {
+    const errored = { ...compactionSummary("s1", true), error: { name: "UnknownError", data: {} } } as unknown as Message
+
+    expect(getSessionCompactionTimes([errored])).toBe(0)
+  })
+
+  test("returns zero when the session was never compacted", () => {
+    expect(
+      getSessionCompactionTimes([
+        user("u1"),
+        assistant("a1", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      ]),
+    ).toBe(0)
+    expect(getSessionCompactionTimes([])).toBe(0)
+    expect(getSessionCompactionTimes(undefined)).toBe(0)
   })
 })

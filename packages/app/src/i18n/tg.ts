@@ -560,6 +560,7 @@ export const dict = {
   "context.stats.limit": "Маҳдудияти контекст",
   "context.stats.totalTokens": "Токенҳои умумӣ",
   "context.stats.totalTokensUsed": "Токенҳои умумии истифодашуда",
+  "context.stats.compactionTimes": "Шумораи фишурдҳо",
   "context.stats.usage": "Истифода",
   "context.stats.inputTokens": "Токенҳои воридотӣ",
   "context.stats.outputTokens": "Токенҳои баромад",

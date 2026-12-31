@@ -561,6 +561,7 @@ export const dict = {
   "context.stats.limit": "Համատեքստային սահմանափակում",
   "context.stats.totalTokens": "Ընդհանուր նշաններ",
   "context.stats.totalTokensUsed": "Ընդհանուր օգտագործված նշաններ",
+  "context.stats.compactionTimes": "Կոմպակտացումների քանակ",
   "context.stats.usage": "Օգտագործում",
   "context.stats.inputTokens": "Մուտքային նշաններ",
   "context.stats.outputTokens": "Ելքի նշաններ",

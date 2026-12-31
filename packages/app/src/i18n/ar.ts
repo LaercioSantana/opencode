@@ -554,6 +554,7 @@ export const dict = {
   "context.stats.limit": "حد السياق",
   "context.stats.totalTokens": "إجمالي الرموز المميزة",
   "context.stats.totalTokensUsed": "إجمالي الرموز المستخدمة",
+  "context.stats.compactionTimes": "عدد مرات الضغط",
   "context.stats.usage": "استخدام",
   "context.stats.inputTokens": "رموز الإدخال المميزة",
   "context.stats.outputTokens": "رموز الإخراج المميزة",

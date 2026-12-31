@@ -557,6 +557,7 @@ export const dict = {
   "context.stats.limit": "Samanhangsmark",
   "context.stats.totalTokens": "Samlað merki",
   "context.stats.totalTokensUsed": "Samlað brúkt merki",
+  "context.stats.compactionTimes": "Antalið av komprimeringum",
   "context.stats.usage": "Nýtsla",
   "context.stats.inputTokens": "Inntøkumerki",
   "context.stats.outputTokens": "Útflutningsmerki",

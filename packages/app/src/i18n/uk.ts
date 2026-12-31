@@ -604,6 +604,7 @@ export const dict = {
   "context.stats.limit": "Ліміт контексту",
   "context.stats.totalTokens": "Всього токенів",
   "context.stats.totalTokensUsed": "Всього використаних токенів",
+  "context.stats.compactionTimes": "Кількість стиснень",
   "context.stats.usage": "Використання",
   "context.stats.inputTokens": "Вхідні токени",
   "context.stats.outputTokens": "Вихідні токени",

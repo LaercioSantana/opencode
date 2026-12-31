@@ -556,6 +556,7 @@ export const dict = {
   "context.stats.limit": "ដែនកំណត់បរិបទ",
   "context.stats.totalTokens": "ថូខឹនសរុប",
   "context.stats.totalTokensUsed": "ថូខឹនសរុបដែលបានប្រើ",
+  "context.stats.compactionTimes": "ចំនួនការបង្រួម",
   "context.stats.usage": "ការប្រើប្រាស់",
   "context.stats.inputTokens": "បញ្ចូលសញ្ញាសម្ងាត់",
   "context.stats.outputTokens": "Output Token",

@@ -554,6 +554,7 @@ export const dict = {
   "context.stats.limit": "ຂອບເຂດຈໍາກັດ",
   "context.stats.totalTokens": "ໂທເຄັນທັງໝົດ",
   "context.stats.totalTokensUsed": "ໂທເຄັນທັງໝົດທີ່ໃຊ້",
+  "context.stats.compactionTimes": "ຈຳນວນການບີບອັດ",
   "context.stats.usage": "ການນໍາໃຊ້",
   "context.stats.inputTokens": "Input Token",
   "context.stats.outputTokens": "Output Token",

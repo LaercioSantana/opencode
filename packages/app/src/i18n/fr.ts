@@ -564,6 +564,7 @@ export const dict = {
   "context.stats.limit": "Limite de contexte",
   "context.stats.totalTokens": "Total des jetons",
   "context.stats.totalTokensUsed": "Total des jetons utilisés",
+  "context.stats.compactionTimes": "Nombre de compactages",
   "context.stats.usage": "Utilisation",
   "context.stats.inputTokens": "Jetons d'entrée",
   "context.stats.outputTokens": "Jetons de sortie",

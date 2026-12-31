@@ -562,6 +562,7 @@ export const dict = {
   "context.stats.limit": "Kontextgräns",
   "context.stats.totalTokens": "Totala tokens",
   "context.stats.totalTokensUsed": "Totala använda tokens",
+  "context.stats.compactionTimes": "Antal komprimeringar",
   "context.stats.usage": "Användning",
   "context.stats.inputTokens": "Indatatokens",
   "context.stats.outputTokens": "Utdatatokens",

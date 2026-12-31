@@ -562,6 +562,7 @@ export const dict = {
   "context.stats.limit": "Ограничение на контекста",
   "context.stats.totalTokens": "Общо токени",
   "context.stats.totalTokensUsed": "Общо използвани токени",
+  "context.stats.compactionTimes": "Брой компресии",
   "context.stats.usage": "Използване",
   "context.stats.inputTokens": "Входни токени",
   "context.stats.outputTokens": "Изходни токени",

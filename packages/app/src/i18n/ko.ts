@@ -359,6 +359,7 @@ export const dict = {
   "context.stats.limit": "컨텍스트 제한",
   "context.stats.totalTokens": "총 토큰",
   "context.stats.totalTokensUsed": "총 사용된 토큰",
+  "context.stats.compactionTimes": "압축 횟수",
   "context.stats.usage": "사용량",
   "context.stats.inputTokens": "입력 토큰",
   "context.stats.outputTokens": "출력 토큰",

@@ -556,6 +556,7 @@ export const dict: Record<string, string> = {
   "context.stats.limit": "සන්දර්භය සීමාව",
   "context.stats.totalTokens": "මුළු ටෝකන",
   "context.stats.totalTokensUsed": "භාවිතා කරන ලද මුළු ටෝකන",
+  "context.stats.compactionTimes": "කොම්පැක්ෂන් වාර ගණන",
   "context.stats.usage": "භාවිතය",
   "context.stats.inputTokens": "ආදාන ටෝකන",
   "context.stats.outputTokens": "ප්රතිදාන ටෝකන",

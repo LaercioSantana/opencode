@@ -561,6 +561,7 @@ export const dict = {
   "context.stats.limit": "Контекст хязгаар",
   "context.stats.totalTokens": "Нийт жетон",
   "context.stats.totalTokensUsed": "Нийт ашигласан жетон",
+  "context.stats.compactionTimes": "Нягтаршилтын тоо",
   "context.stats.usage": "Хэрэглээ",
   "context.stats.inputTokens": "Токен оруулах",
   "context.stats.outputTokens": "Гаралтын токенууд",

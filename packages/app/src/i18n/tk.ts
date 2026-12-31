@@ -558,6 +558,7 @@ export const dict = {
   "context.stats.limit": "Kontekstiň çäkleri",
   "context.stats.totalTokens": "Jemi belgiler",
   "context.stats.totalTokensUsed": "Jemi ulanylan belgiler",
+  "context.stats.compactionTimes": "Sykymyşlaryň sany",
   "context.stats.usage": "Ulanylyşy",
   "context.stats.inputTokens": "Giriş belgileri",
   "context.stats.outputTokens": "Çykyş belgileri",

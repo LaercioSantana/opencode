@@ -548,6 +548,7 @@ export const dict = {
   "context.stats.limit": "የአውድ ገደብ",
   "context.stats.totalTokens": "አጠቃላይ ቶከኖች",
   "context.stats.totalTokensUsed": "አጠቃላይ የተጠቀሙ ቶከኖች",
+  "context.stats.compactionTimes": "የኮምፓክሽን ጊዜዎች",
   "context.stats.usage": "አጠቃቀም",
   "context.stats.inputTokens": "የግቤት ቶከኖች",
   "context.stats.outputTokens": "የውጤት ቶከኖች",

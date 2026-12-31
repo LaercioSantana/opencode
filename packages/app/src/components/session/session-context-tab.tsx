@@ -18,7 +18,7 @@ import { useLanguage } from "@/context/language"
 import { useProviders } from "@/hooks/use-providers"
 import { useSDK } from "@/context/sdk"
 import { useSessionLayout } from "@/pages/session/session-layout"
-import { getSessionContext, getSessionTokensUsed } from "./session-context-metrics"
+import { getSessionCompactionTimes, getSessionContext, getSessionTokensUsed } from "./session-context-metrics"
 import { estimateSessionContextBreakdown, type SessionContextBreakdownKey } from "./session-context-breakdown"
 import { createSessionContextFormatter } from "./session-context-format"
 
@@ -140,6 +140,7 @@ export function SessionContextTab() {
 
   const ctx = createMemo(() => getSessionContext(messages(), [...providers.all().values()]))
   const tokensUsed = createMemo(() => getSessionTokensUsed(messages()))
+  const compactionTimes = createMemo(() => getSessionCompactionTimes(messages()))
   const formatter = createMemo(() => createSessionContextFormatter(language.intl()))
 
   const cost = createMemo(() => {
@@ -210,6 +211,7 @@ export function SessionContextTab() {
     { label: "context.stats.limit", value: () => formatter().number(ctx()?.limit) },
     { label: "context.stats.totalTokens", value: () => formatter().number(ctx()?.total) },
     { label: "context.stats.totalTokensUsed", value: () => formatter().number(tokensUsed()) },
+    { label: "context.stats.compactionTimes", value: () => formatter().number(compactionTimes()) },
     { label: "context.stats.usage", value: () => formatter().percent(ctx()?.usage) },
     { label: "context.stats.inputTokens", value: () => formatter().number(ctx()?.input) },
     { label: "context.stats.outputTokens", value: () => formatter().number(ctx()?.message.tokens.output) },
