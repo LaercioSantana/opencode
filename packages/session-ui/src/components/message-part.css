@@ -205,6 +205,13 @@
     text-align: end;
   }
 
+  [data-slot="user-message-meta-wrap"] [data-component="tooltip-trigger"],
+  [data-slot="user-message-meta-wrap"] [data-component="tooltip-v2-trigger"] {
+    display: inline-flex;
+    width: fit-content;
+    flex: 0 0 auto;
+  }
+
   &:hover [data-slot="user-message-copy-wrapper"],
   &:focus-within [data-slot="user-message-copy-wrapper"] {
     opacity: 1;
@@ -247,7 +254,16 @@
   }
 
   [data-slot="text-part-meta"] {
+    display: flex;
+    align-items: center;
     user-select: none;
+  }
+
+  [data-slot="text-part-meta"] [data-component="tooltip-trigger"],
+  [data-slot="text-part-meta"] [data-component="tooltip-v2-trigger"] {
+    display: inline-flex;
+    width: fit-content;
+    flex: 0 0 auto;
   }
 
   [data-slot="text-part-copy-wrapper"][data-interrupted] {
