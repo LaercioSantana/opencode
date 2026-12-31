@@ -590,6 +590,7 @@ export const dict = {
   "context.stats.model": "Model",
   "context.stats.limit": "Limit konteksta",
   "context.stats.totalTokens": "Ukupno tokena",
+  "context.stats.totalTokensUsed": "Ukupno korištenih tokena",
   "context.stats.usage": "Korištenje",
   "context.stats.inputTokens": "Ulazni tokeni",
   "context.stats.outputTokens": "Izlazni tokeni",

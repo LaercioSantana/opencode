@@ -555,6 +555,7 @@ export const dict = {
   "context.stats.model": "モデル",
   "context.stats.limit": "コンテキスト制限",
   "context.stats.totalTokens": "総トークン数",
+  "context.stats.totalTokensUsed": "総トークン使用数",
   "context.stats.usage": "使用量",
   "context.stats.inputTokens": "入力トークン",
   "context.stats.outputTokens": "出力トークン",

@@ -557,6 +557,7 @@ export const dict: Record<string, string> = {
   "context.stats.model": "मोडेल",
   "context.stats.limit": "सन्दर्भ सीमा",
   "context.stats.totalTokens": "कुल टोकनहरू",
+  "context.stats.totalTokensUsed": "कुल प्रयोग गरिएका टोकनहरू",
   "context.stats.usage": "प्रयोग",
   "context.stats.inputTokens": "इनपुट टोकनहरू",
   "context.stats.outputTokens": "आउटपुट टोकनहरू",

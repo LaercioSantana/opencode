@@ -565,6 +565,7 @@ export const dict: Record<string, string> = {
   "context.stats.model": "དཔེ་ཚད།",
   "context.stats.limit": "སྐབས་དོན་ཚད་གཞི།",
   "context.stats.totalTokens": "ཊོ་ཀེན་ཡོངས་བསྡོམས།",
+  "context.stats.totalTokensUsed": "ཊོ་ཀེན་ཡོངས་བསྡོམས་ལག་ལེན་འཐབ་ཡོད་པ།",
   "context.stats.usage": "བེད་སྤྱོད།",
   "context.stats.inputTokens": "ཨིན་པུཊི་ཊོ་ཀེན་ཚུ།",
   "context.stats.outputTokens": "ཨའུཊི་པུཊི་རྟགས་མཚན།",

@@ -560,6 +560,7 @@ export const dict = {
   "context.stats.model": "Model",
   "context.stats.limit": "Límit de context",
   "context.stats.totalTokens": "Total de fitxes",
+  "context.stats.totalTokensUsed": "Total de fitxes utilitzades",
   "context.stats.usage": "Ús",
   "context.stats.inputTokens": "Fitxes d'entrada",
   "context.stats.outputTokens": "Fitxes de sortida",

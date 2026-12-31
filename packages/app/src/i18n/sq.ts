@@ -558,6 +558,7 @@ export const dict = {
   "context.stats.model": "Model",
   "context.stats.limit": "Kufiri i kontekstit",
   "context.stats.totalTokens": "Tokenet totale",
+  "context.stats.totalTokensUsed": "Tokenet totale të përdorura",
   "context.stats.usage": "Përdorimi",
   "context.stats.inputTokens": "Shenjat hyrëse",
   "context.stats.outputTokens": "Shenjat e daljes",

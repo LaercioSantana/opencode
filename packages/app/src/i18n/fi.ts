@@ -452,6 +452,7 @@ export const dict = {
   "context.stats.model": "Malli",
   "context.stats.limit": "Kontekstirajoitus",
   "context.stats.totalTokens": "Tokenit yhteensä",
+  "context.stats.totalTokensUsed": "Käytetyt tokenit yhteensä",
   "context.stats.usage": "Käyttö",
   "context.stats.inputTokens": "Syötetokenit",
   "context.stats.outputTokens": "Tulostokenit",

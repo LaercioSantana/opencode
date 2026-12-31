@@ -555,6 +555,7 @@ export const dict = {
   "context.stats.model": "Model",
   "context.stats.limit": "Limit kontextu",
   "context.stats.totalTokens": "Celkový počet tokenov",
+  "context.stats.totalTokensUsed": "Celkový počet použitých tokenov",
   "context.stats.usage": "Použitie",
   "context.stats.inputTokens": "Vstupné tokeny",
   "context.stats.outputTokens": "Výstupné tokeny",

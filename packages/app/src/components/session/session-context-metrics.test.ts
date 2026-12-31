@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { Message } from "@opencode-ai/sdk/v2/client"
-import { getSessionContext } from "./session-context-metrics"
+import { getSessionContext, getSessionTokensUsed } from "./session-context-metrics"
 
 const assistant = (
   id: string,
@@ -34,6 +34,21 @@ const user = (id: string) => {
     role: "user",
     cost: 0,
     time: { created: 1 },
+  } as unknown as Message
+}
+
+const compactionSummary = (id: string, completed: boolean) => {
+  return {
+    id,
+    role: "assistant",
+    providerID: "openai",
+    modelID: "gpt-4.1",
+    cost: 0,
+    tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+    time: { created: 1 },
+    summary: true,
+    finish: completed ? "stop" : undefined,
+    error: completed ? undefined : { name: "UnknownError", data: {} },
   } as unknown as Message
 }
 
@@ -95,5 +110,69 @@ describe("getSessionContext", () => {
     const ctx = getSessionContext(undefined, undefined)
 
     expect(ctx).toBeUndefined()
+  })
+})
+
+describe("getSessionTokensUsed", () => {
+  test("adds the compacted era total to the current era", () => {
+    const messages = [
+      user("u1"),
+      assistant("a1", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u2"),
+      compactionSummary("s1", true),
+      user("u3"),
+      assistant("a2", { input: 300, output: 100, reasoning: 50, read: 25, write: 25 }, 1.25),
+    ]
+
+    expect(getSessionTokensUsed(messages)).toBe(1500)
+  })
+
+  test("accumulates every era across multiple compactions", () => {
+    const messages = [
+      user("u1"),
+      assistant("a1", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u2"),
+      compactionSummary("s1", true),
+      user("u3"),
+      assistant("a2", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u4"),
+      compactionSummary("s2", true),
+      user("u5"),
+      assistant("a3", { input: 150, output: 30, reasoning: 10, read: 5, write: 5 }, 0.4),
+    ]
+
+    expect(getSessionTokensUsed(messages)).toBe(2200)
+  })
+
+  test("does not double count an era when a failed compaction is retried", () => {
+    const messages = [
+      user("u1"),
+      assistant("a1", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u2"),
+      compactionSummary("s1", false),
+      user("u3"),
+      assistant("a2", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+      user("u4"),
+      compactionSummary("s2", true),
+      user("u5"),
+      assistant("a3", { input: 150, output: 30, reasoning: 10, read: 5, write: 5 }, 0.4),
+    ]
+
+    expect(getSessionTokensUsed(messages)).toBe(1200)
+  })
+
+  test("returns the current era total when the session was never compacted", () => {
+    const messages = [
+      user("u1"),
+      assistant("a1", { input: 600, output: 200, reasoning: 100, read: 50, write: 50 }, 0.5),
+    ]
+
+    expect(getSessionTokensUsed(messages)).toBe(1000)
+  })
+
+  test("returns zero when no assistant message has tokens", () => {
+    expect(getSessionTokensUsed([user("u1")])).toBe(0)
+    expect(getSessionTokensUsed([])).toBe(0)
+    expect(getSessionTokensUsed(undefined)).toBe(0)
   })
 })

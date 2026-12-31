@@ -562,6 +562,7 @@ export const dict = {
   "context.stats.model": "Model",
   "context.stats.limit": "Contextlimiet",
   "context.stats.totalTokens": "Totaal tokens",
+  "context.stats.totalTokensUsed": "Totaal gebruikte tokens",
   "context.stats.usage": "Gebruik",
   "context.stats.inputTokens": "Invoertokens",
   "context.stats.outputTokens": "Uitvoertokens",

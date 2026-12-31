@@ -566,6 +566,7 @@ export const dict = {
   "context.stats.model": "Mô hình",
   "context.stats.limit": "Giới hạn ngữ cảnh",
   "context.stats.totalTokens": "Tổng số token",
+  "context.stats.totalTokensUsed": "Tổng số token đã sử dụng",
   "context.stats.usage": "Mức sử dụng",
   "context.stats.inputTokens": "Token đầu vào",
   "context.stats.outputTokens": "Token đầu ra",

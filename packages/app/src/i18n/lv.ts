@@ -556,6 +556,7 @@ export const dict = {
   "context.stats.model": "Modelis",
   "context.stats.limit": "Konteksta ierobežojums",
   "context.stats.totalTokens": "Kopā žetonu",
+  "context.stats.totalTokensUsed": "Kopā izmantoti žetoni",
   "context.stats.usage": "Izlietojums",
   "context.stats.inputTokens": "Ievades žetoni",
   "context.stats.outputTokens": "Izvades žetoni",

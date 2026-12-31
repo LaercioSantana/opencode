@@ -562,6 +562,7 @@ export const dict = {
   "context.stats.model": "မော်ဒယ်",
   "context.stats.limit": "ဆက်စပ်အကြောင်းအရာ ကန့်သတ်ချက်",
   "context.stats.totalTokens": "စုစုပေါင်း တိုကင်များ",
+  "context.stats.totalTokensUsed": "စုစုပေါင်း အသုံးပြုထားသော တိုကင်များ",
   "context.stats.usage": "အသုံးပြုမှု",
   "context.stats.inputTokens": "ထည့်သွင်း တိုကင်များ",
   "context.stats.outputTokens": "အထွက်တိုကင်များ",

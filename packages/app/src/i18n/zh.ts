@@ -599,6 +599,7 @@ export const dict = {
   "context.stats.model": "模型",
   "context.stats.limit": "上下文限制",
   "context.stats.totalTokens": "总 token",
+  "context.stats.totalTokensUsed": "使用的总 token",
   "context.stats.usage": "使用率",
   "context.stats.inputTokens": "输入 token",
   "context.stats.outputTokens": "输出 token",

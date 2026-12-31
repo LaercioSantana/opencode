@@ -603,6 +603,7 @@ export const dict = {
   "context.stats.model": "Модель",
   "context.stats.limit": "Ліміт контексту",
   "context.stats.totalTokens": "Всього токенів",
+  "context.stats.totalTokensUsed": "Всього використаних токенів",
   "context.stats.usage": "Використання",
   "context.stats.inputTokens": "Вхідні токени",
   "context.stats.outputTokens": "Вихідні токени",

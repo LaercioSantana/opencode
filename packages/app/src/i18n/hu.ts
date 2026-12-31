@@ -561,6 +561,7 @@ export const dict = {
   "context.stats.model": "Modell",
   "context.stats.limit": "Kontextuskorlát",
   "context.stats.totalTokens": "Összes token",
+  "context.stats.totalTokensUsed": "Összes használt token",
   "context.stats.usage": "Használat",
   "context.stats.inputTokens": "Beviteli tokenek",
   "context.stats.outputTokens": "Kimeneti tokenek",

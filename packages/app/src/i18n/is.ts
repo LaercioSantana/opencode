@@ -560,6 +560,7 @@ export const dict = {
   "context.stats.model": "Líkan",
   "context.stats.limit": "Samhengismörk",
   "context.stats.totalTokens": "Samtals tákn",
+  "context.stats.totalTokensUsed": "Samtals notað tákn",
   "context.stats.usage": "Notkun",
   "context.stats.inputTokens": "Inntaksmerki",
   "context.stats.outputTokens": "Úttakstókar",

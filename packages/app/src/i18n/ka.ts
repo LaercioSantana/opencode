@@ -556,6 +556,7 @@ export const dict = {
   "context.stats.model": "მოდელი",
   "context.stats.limit": "კონტექსტის ლიმიტი",
   "context.stats.totalTokens": "სულ ტოკენები",
+  "context.stats.totalTokensUsed": "სულ გამოყენებული ტოკენები",
   "context.stats.usage": "გამოყენება",
   "context.stats.inputTokens": "შეყვანის ნიშნები",
   "context.stats.outputTokens": "გამომავალი ტოკენები",
