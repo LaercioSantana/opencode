@@ -17,6 +17,7 @@ import { Script } from "@opencode-ai/script"
 import pkg from "../package.json"
 
 const singleFlag = process.argv.includes("--single")
+const targetsFlag = process.argv.find((arg) => arg.startsWith("--targets="))
 const baselineFlag = process.argv.includes("--baseline")
 const skipInstall = process.argv.includes("--skip-install")
 const sourcemapsFlag = process.argv.includes("--sourcemaps")
@@ -113,8 +114,31 @@ const allTargets: {
   },
 ]
 
-const targets = singleFlag
-  ? allTargets.filter((item) => {
+const targets = selectTargets()
+
+function selectTargets() {
+  if (targetsFlag && singleFlag) {
+    throw new Error("--single and --targets cannot be combined")
+  }
+
+  const requested = targetsFlag
+    ? targetsFlag
+        .slice("--targets=".length)
+        .split(",")
+        .map((target) => target.trim())
+        .filter(Boolean)
+    : []
+
+  if (requested.length > 0) {
+    return pickTargets(requested)
+  }
+
+  if (targetsFlag) {
+    throw new Error("--targets requires a comma-separated list, e.g. --targets=linux-x64,darwin-arm64")
+  }
+
+  if (singleFlag) {
+    return allTargets.filter((item) => {
       if (item.os !== process.platform || item.arch !== process.arch) {
         return false
       }
@@ -132,7 +156,26 @@ const targets = singleFlag
 
       return true
     })
-  : allTargets
+  }
+
+  return allTargets
+}
+
+function pickTargets(requested: string[]) {
+  const selected = allTargets.filter((item) => requested.includes(targetKey(item)))
+  const unknown = requested.filter((name) => !selected.some((item) => targetKey(item) === name))
+  if (unknown.length > 0) {
+    throw new Error(`unknown target(s): ${unknown.join(", ")}. available: ${allTargets.map(targetKey).join(", ")}`)
+  }
+  return selected
+}
+
+function targetKey(item: (typeof allTargets)[number]) {
+  // changing to win32 flags npm for some reason
+  const os = item.os === "win32" ? "windows" : item.os
+  const baseline = item.avx2 === false ? "baseline" : undefined
+  return [os, item.arch, baseline, item.abi].filter(Boolean).join("-")
+}
 
 await $`rm -rf dist`
 
@@ -143,16 +186,7 @@ if (!skipInstall) {
   await $`bun install --os="*" --cpu="*" @ff-labs/fff-bun@${pkg.dependencies["@ff-labs/fff-bun"]}`
 }
 for (const item of targets) {
-  const name = [
-    pkg.name,
-    // changing to win32 flags npm for some reason
-    item.os === "win32" ? "windows" : item.os,
-    item.arch,
-    item.avx2 === false ? "baseline" : undefined,
-    item.abi === undefined ? undefined : item.abi,
-  ]
-    .filter(Boolean)
-    .join("-")
+  const name = `${pkg.name}-${targetKey(item)}`
   console.log(`building ${name}`)
   await $`mkdir -p dist/${name}/bin`
 
